@@ -4,6 +4,7 @@ import type { CapabilityResult } from '../../lib/capability-runtime';
 import { capabilityRunners, transposeContract } from '../../lib/capabilities';
 import type { NativeRouteProps } from './registry';
 import { Shell, Section, FAQ } from './Shell';
+import { track, startAttempt } from '../../lib/site-events';
 import BatchExport from './BatchExport';
 
 const stamp = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
@@ -24,35 +25,40 @@ export default function Home({ content }: NativeRouteProps) {
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const job = useRef<AbortController | null>(null);
-  const pending = useRef<{ time: number; play: boolean } | null>(null);
+  const pending = useRef<{ time: number; play: boolean; compare?: boolean } | null>(null);
+  const compared = useRef(false);
 
   useEffect(() => () => { if (original) URL.revokeObjectURL(original); }, [original]);
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
   useEffect(() => () => job.current?.abort(), []);
 
-  function choose(track?: File) {
-    if (!track || job.current) return;
+  function choose(selectedFile?: File) {
+    if (!selectedFile || job.current) return;
     audio.current?.pause();
     pending.current = null;
-    setFile(track);
+    compared.current = false;
+    setFile(selectedFile);
     setResult(undefined);
-    setOriginal(URL.createObjectURL(track));
+    setOriginal(URL.createObjectURL(selectedFile));
     setTake('original');
     setDuration(0);
     setCursor(0);
     setStatus('');
     setState('idle');
+    track('import_complete', { tool: 'transpose' });
   }
 
-  function switchTake(next: Take) {
+  function switchTake(next: Take, compare = false) {
     const player = audio.current;
     if (next === take || !player) return;
     pending.current ??= { time: player.currentTime, play: !player.paused };
+    pending.current.compare = compare;
     setTake(next);
   }
 
   async function start() {
     if (!file || job.current) return;
+    const attempt = startAttempt('transpose');
     const controller = new AbortController();
     job.current = controller;
     setProgress(0);
@@ -76,6 +82,9 @@ export default function Home({ content }: NativeRouteProps) {
     if (output.file) {
       if (take === 'shifted') switchTake('original');
       setResult(output.file);
+      track('task_complete', attempt);
+    } else if (output.status === 'error') {
+      track('task_error', { ...attempt, reason: 'processing_error' });
     }
     setStatus(output.message ?? '');
     setState(output.status);
@@ -99,7 +108,7 @@ export default function Home({ content }: NativeRouteProps) {
       <p role="status" data-result data-tool-output data-state={state}>{status || transposeContract.states.idle}{duration > 0 && ` · ${stamp(duration)}`}</p>
       {progress !== null && <progress aria-label="Pitch change progress" max={100} value={progress} />}
       <div className="audition">
-        <label>Listen to <select data-take value={take} disabled={!result || progress !== null} onChange={event => switchTake(event.target.value as Take)}>
+        <label>Listen to <select data-take value={take} disabled={!result || progress !== null} onChange={event => switchTake(event.target.value as Take, true)}>
           <option value="original">Original</option><option value="shifted">Shifted</option>
         </select></label>{' '}
         <button type="button" disabled={!original || progress !== null} onClick={() => {
@@ -118,7 +127,7 @@ export default function Home({ content }: NativeRouteProps) {
           setCursor(next);
         }} /></label>{' '}
         <output>{stamp(cursor)} / {stamp(duration)}</output>
-        {result && <>{' '}<a download={result.name} href={result.url}>{transposeContract.outputs[0].label}</a></>}
+        {result && <>{' '}<a download={result.name} href={result.url} onClick={() => track('export', { tool: 'transpose', format: 'wav' })}>{transposeContract.outputs[0].label}</a></>}
       </div>
       <audio ref={audio} src={(take === 'original' ? original : result?.url) || undefined}
         onTimeUpdate={event => { if (!pending.current) setCursor(event.currentTarget.currentTime); }}
@@ -132,6 +141,10 @@ export default function Home({ content }: NativeRouteProps) {
           if (previous) {
             player.currentTime = Math.min(player.duration, previous.time);
             setCursor(player.currentTime);
+            if (previous.compare && !compared.current) {
+              compared.current = true;
+              track('compare_complete', { tool: 'transpose' });
+            }
             setPlaying(false);
             if (previous.play) void player.play().catch(() => setStatus('This recording could not be played.'));
           }

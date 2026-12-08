@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { capabilityRunners, transposeContract } from '../../lib/capabilities';
 
+import { startAttempt, track as reportEvent } from '../../lib/site-events';
+
+const batch = { tool: 'batch_export' };
 const maxTracks = 5;
 const shiftInput = transposeContract.inputs[1];
 const unavailable = 'Batch access is not open yet. You can still change and download one track for free.';
@@ -36,6 +39,7 @@ export default function BatchExport() {
 
   async function prepare() {
     if (job.current || tracks.length < 1 || tracks.length > maxTracks) return;
+    const attempt = startAttempt(batch.tool);
     reset();
     const controller = new AbortController();
     job.current = controller;
@@ -69,10 +73,12 @@ export default function BatchExport() {
       setPrepared({ id: crypto.randomUUID(), entries });
       setMessage(`${entries.length} ${entries.length === 1 ? 'WAV' : 'WAVs'} prepared locally.${skipped ? ` ${skipped} could not be processed.` : ''} ZIP download requires authorization.`);
       setState('success');
+      reportEvent('task_complete', attempt);
     } catch {
       if (!controller.signal.aborted) {
         setMessage('Could not prepare this set. Try readable MP3 or PCM WAV files.');
         setState('error');
+        reportEvent('task_error', { ...attempt, reason: 'processing_error' });
       }
     } finally {
       job.current = null;
@@ -117,6 +123,7 @@ export default function BatchExport() {
       link.href = url;
       link.download = 'rehearsal-set.zip';
       link.click();
+      reportEvent('export', { ...batch, format: 'zip' });
     } catch {
       if (!controller.signal.aborted) setMessage('Could not download the ZIP. Try again.');
     } finally {
@@ -136,6 +143,7 @@ export default function BatchExport() {
             const next = Array.from(event.target.files ?? []);
             reset();
             setTracks(next);
+            if (next.length && next.length <= maxTracks) reportEvent('import_complete', batch);
             if (next.length > maxTracks) {
               setState('error');
               setMessage('Choose at most five tracks.');
@@ -152,7 +160,7 @@ export default function BatchExport() {
       <p role="status" data-result data-tool-output data-state={state}>{message || 'Prepared tracks will appear here.'}</p>
       {state === 'working' && <progress aria-label="Batch pitch change progress" max={100} value={progress} />}
       {prepared && <button type="button" onClick={() => void authorize()} disabled={authorizing}>Authorize and download ZIP</button>}
-      {zipUrl && <a href={zipUrl} download="rehearsal-set.zip">Download ZIP again</a>}
+      {zipUrl && <a href={zipUrl} download="rehearsal-set.zip" onClick={() => reportEvent('export', { ...batch, format: 'zip' })}>Download ZIP again</a>}
     </div>
   </details>;
 }

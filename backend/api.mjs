@@ -1,3 +1,5 @@
+import { receiveEvent } from './events.mjs';
+
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 const fail = (error, status) => json({error}, status);
 const get = {
@@ -17,6 +19,7 @@ const post = {
   '/api/batch/trial': () => fail('sign_in_required',401),
   '/api/batch/authorize': () => fail('sign_in_required',401),
   '/api/_site/contact': contact,
+  '/api/_site/events': receiveEvent,
 };
 export function handleApi(req,env,path) {
   const method = Object.hasOwn(get,path) ? 'GET' : Object.hasOwn(post,path) ? 'POST' : null;
