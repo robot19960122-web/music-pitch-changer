@@ -1,14 +1,141 @@
 'use client';
-import {useRef,useState,useEffect} from 'react';
-import type {NativeRouteProps} from './registry';
-import {Shell,Section,FAQ} from './Shell';
-const stamp=(n:number)=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
-export default function Home({content}:NativeRouteProps){
- const [file,setFile]=useState<File>(); const [shift,S]=useState(0); const [result,R]=useState('');const [original,O]=useState('');const [status,T]=useState('');const [progress,P]=useState<number|null>(null);const [take,K]=useState('original');const [duration,D]=useState(0);const [cursor,C]=useState(0);const [playing,B]=useState(false);
- const audio=useRef<HTMLAudioElement>(null); const worker=useRef<Worker|null>(null);const pending=useRef<{time:number;play:boolean}|null>(null);
- useEffect(()=>()=>{if(original)URL.revokeObjectURL(original)},[original]);useEffect(()=>()=>{if(result)URL.revokeObjectURL(result)},[result]);useEffect(()=>()=>worker.current?.terminate(),[]);
- function choose(f?:File){setFile(f);R('');O(f?URL.createObjectURL(f):'');K('original');D(0);C(0);T('');pending.current=null;}
- async function start(){if(!file||progress!==null)return;P(0);T('Reading audio…');audio.current?.pause();const ctx=new AudioContext();try{const decoded=await ctx.decodeAudioData(await file.arrayBuffer());D(decoded.duration);const channels=Array.from({length:Math.min(2,decoded.numberOfChannels)},(_,i)=>decoded.getChannelData(i).slice());T('Changing pitch…');const wav=await new Promise<ArrayBuffer>((resolve,reject)=>{const w=new Worker(new URL('../../lib/pitch.worker.ts',import.meta.url));worker.current=w;w.onmessage=({data})=>{if(data.error)reject(Error());else if(data.wav)resolve(data.wav);else P(data.progress);};w.onerror=reject;w.postMessage({channels,rate:decoded.sampleRate,shift},channels.map(c=>c.buffer));});R(URL.createObjectURL(new Blob([wav],{type:'audio/wav'})));if(take==='shifted')switchTake('original');T('Your shifted WAV is ready.');}catch{T('Could not process this recording. Try an MP3 or a PCM WAV.');}finally{void ctx.close();worker.current?.terminate();worker.current=null;P(null);}}
- function switchTake(next:string){const a=audio.current;if(a){pending.current={time:a.currentTime,play:!a.paused};}K(next);}
- return <Shell content={content}><div className="container workbench" id="tool" data-tool="rehearsal-export"><div onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(progress===null)choose(e.dataTransfer.files[0]);}}><label>Choose audio file <input name="track" data-input="track" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" disabled={progress!==null} onChange={e=>choose(e.target.files?.[0])}/></label><p>Drop an MP3 or PCM WAV here. Audio stays on this device.</p></div><form onSubmit={e=>{e.preventDefault();void start();}}><label>Semitones <input name="shift" data-input="shift" type="number" min="-12" max="12" step="1" required value={shift} onChange={e=>S(e.target.valueAsNumber||0)}/></label> <button className="primary" type="submit" disabled={!file||progress!==null}>Change pitch</button></form><p role="status" data-result>{status||'Your preview and WAV download will appear here.'}{duration>0&&` · ${stamp(duration)}`}</p>{progress!==null&&<progress aria-label="Pitch change progress" max={100} value={progress}/>}<div className="audition"><label>Listen to <select data-take value={take} disabled={!result} onChange={e=>switchTake(e.target.value)}><option value="original">Original</option><option value="shifted">Shifted</option></select></label> <button type="button" disabled={!original} onClick={()=>{const a=audio.current;if(a){if(a.paused)void a.play().catch(()=>T('This recording could not be played.'));else a.pause();}}}>{playing?'Pause':'Play'}</button> <label>Position <input type="range" min="0" max={duration||1} step="0.01" value={cursor} disabled={!duration} onChange={e=>{if(audio.current)audio.current.currentTime=Number(e.target.value);C(Number(e.target.value));}}/></label> <output>{stamp(cursor)} / {stamp(duration)}</output>{result&&<a download={`${file?.name.replace(/\.[^.]+$/,'')}-shifted.wav`} href={result}>Download shifted WAV</a>}</div><audio ref={audio} src={(take==='original'?original:result)||undefined} onTimeUpdate={e=>{if(!pending.current)C(e.currentTarget.currentTime);}} onPlay={()=>B(true)} onPause={()=>B(false)} onEnded={()=>B(false)} onLoadedMetadata={e=>{const a=e.currentTarget;D(a.duration);const p=pending.current;pending.current=null;if(p){a.currentTime=Math.min(a.duration,p.time);C(a.currentTime);if(p.play)void a.play().catch(()=>B(false));}}}/></div><div className="reading"><div className="container">{content.sections.map(section=><Section key={section.id} section={section}/>)}<FAQ content={content}/></div></div></Shell>;
+import { useRef, useState, useEffect } from 'react';
+import type { CapabilityResult } from '../../lib/capability-runtime';
+import { capabilityRunners, transposeContract } from '../../lib/capabilities';
+import type { NativeRouteProps } from './registry';
+import { Shell, Section, FAQ } from './Shell';
+
+const stamp = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+type Take = 'original' | 'shifted';
+const [trackInput, shiftInput] = transposeContract.inputs;
+
+export default function Home({ content }: NativeRouteProps) {
+  const [file, setFile] = useState<File>();
+  const [shift, setShift] = useState(shiftInput.defaultValue ?? '0');
+  const [result, setResult] = useState<CapabilityResult['file']>();
+  const [original, setOriginal] = useState('');
+  const [status, setStatus] = useState('');
+  const [progress, setProgress] = useState<number | null>(null);
+  const [state, setState] = useState('idle');
+  const [take, setTake] = useState<Take>('original');
+  const [duration, setDuration] = useState(0);
+  const [cursor, setCursor] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null);
+  const job = useRef<AbortController | null>(null);
+  const pending = useRef<{ time: number; play: boolean } | null>(null);
+
+  useEffect(() => () => { if (original) URL.revokeObjectURL(original); }, [original]);
+  useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
+  useEffect(() => () => job.current?.abort(), []);
+
+  function choose(track?: File) {
+    if (!track || job.current) return;
+    audio.current?.pause();
+    pending.current = null;
+    setFile(track);
+    setResult(undefined);
+    setOriginal(URL.createObjectURL(track));
+    setTake('original');
+    setDuration(0);
+    setCursor(0);
+    setStatus('');
+    setState('idle');
+  }
+
+  function switchTake(next: Take) {
+    const player = audio.current;
+    if (next === take || !player) return;
+    pending.current ??= { time: player.currentTime, play: !player.paused };
+    setTake(next);
+  }
+
+  async function start() {
+    if (!file || job.current) return;
+    const controller = new AbortController();
+    job.current = controller;
+    setProgress(0);
+    setState('working');
+    setStatus('Reading audio…');
+    audio.current?.pause();
+    if (pending.current) pending.current.play = false;
+    const output = await capabilityRunners.transpose({ track: file, shift }, {
+      params: transposeContract.params,
+      signal: controller.signal,
+      onProgress(percent) {
+        setStatus(transposeContract.states.working);
+        setProgress(percent);
+      },
+    });
+    job.current = null;
+    if (controller.signal.aborted) {
+      if (output.file) URL.revokeObjectURL(output.file.url);
+      return;
+    }
+    if (output.file) {
+      if (take === 'shifted') switchTake('original');
+      setResult(output.file);
+    }
+    setStatus(output.message ?? '');
+    setState(output.status);
+    setProgress(null);
+  }
+
+  return <Shell content={content}>
+    <div className="container workbench" id="tool" data-tool={transposeContract.id} data-capability={transposeContract.id} data-operation={transposeContract.operation}>
+      <div onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); choose(event.dataTransfer.files[0]); }}>
+        <label className="track-picker">{trackInput.label}{' '}
+          <input name={trackInput.id} data-input={trackInput.id} type="file" accept={trackInput.accept?.join(',')} disabled={progress !== null} onChange={event => choose(event.target.files?.[0])} />
+        </label>
+        <p>Drop an MP3 or PCM WAV here. Audio stays on this device.</p>
+      </div>
+      <form onSubmit={event => { event.preventDefault(); void start(); }}>
+        <label>{shiftInput.label}{' '}
+          <input name={shiftInput.id} data-input={shiftInput.id} data-tool-input={shiftInput.id} type="number" min={shiftInput.min} max={shiftInput.max} step={shiftInput.step} required disabled={progress !== null} value={shift} onChange={event => setShift(event.target.value)} />
+        </label>{' '}
+        <button className="primary" type="submit" disabled={!file || progress !== null}>Change pitch</button>
+      </form>
+      <p role="status" data-result data-tool-output data-state={state}>{status || transposeContract.states.idle}{duration > 0 && ` · ${stamp(duration)}`}</p>
+      {progress !== null && <progress aria-label="Pitch change progress" max={100} value={progress} />}
+      <div className="audition">
+        <label>Listen to <select data-take value={take} disabled={!result || progress !== null} onChange={event => switchTake(event.target.value as Take)}>
+          <option value="original">Original</option><option value="shifted">Shifted</option>
+        </select></label>{' '}
+        <button type="button" disabled={!original || progress !== null} onClick={() => {
+          const player = audio.current;
+          if (pending.current) {
+            pending.current.play = !pending.current.play;
+            setPlaying(pending.current.play);
+          } else if (player?.paused) {
+            void player.play().catch(() => setStatus('This recording could not be played.'));
+          } else player?.pause();
+        }}>{playing ? 'Pause' : 'Play'}</button>{' '}
+        <label>Position <input type="range" min="0" max={duration || 1} step="0.01" value={cursor} disabled={!duration} onChange={event => {
+          const next = Number(event.target.value);
+          if (pending.current) pending.current.time = next;
+          else if (audio.current) audio.current.currentTime = next;
+          setCursor(next);
+        }} /></label>{' '}
+        <output>{stamp(cursor)} / {stamp(duration)}</output>
+        {result && <>{' '}<a download={result.name} href={result.url}>{transposeContract.outputs[0].label}</a></>}
+      </div>
+      <audio ref={audio} src={(take === 'original' ? original : result?.url) || undefined}
+        onTimeUpdate={event => { if (!pending.current) setCursor(event.currentTarget.currentTime); }}
+        onPlay={() => setPlaying(true)} onPause={() => { if (!pending.current) setPlaying(false); }} onEnded={() => setPlaying(false)}
+        onError={() => { pending.current = null; setPlaying(false); setDuration(0); setCursor(0); }}
+        onLoadedMetadata={event => {
+          const player = event.currentTarget;
+          setDuration(player.duration);
+          const previous = pending.current;
+          pending.current = null;
+          if (previous) {
+            player.currentTime = Math.min(player.duration, previous.time);
+            setCursor(player.currentTime);
+            setPlaying(false);
+            if (previous.play) void player.play().catch(() => setStatus('This recording could not be played.'));
+          }
+        }} />
+    </div>
+    <div className="reading"><div className="container">{content.sections.map(section => <Section key={section.id} section={section} />)}<FAQ content={content} /></div></div>
+  </Shell>;
 }
