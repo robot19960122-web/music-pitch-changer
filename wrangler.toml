@@ -1,0 +1,73 @@
+name = "shipsite-site-prj-cf6f1188-703-music-pitch-cha"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-cf6f1188-703-music-pitch-cha.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-cf6f1188-703-music-pitch-cha-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-cf6f1188-703-music-pitch-cha.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[env.production]
+name = "shipsite-site-prj-cf6f1188-703-music-pitch-cha"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-cf6f1188-703-music-pitch-cha.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "music-pitch-changer-cf6f1188-preview"
+database_id = "7136e9f0-4a59-4d49-92f3-9dfd95464d7d"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "music-pitch-changer-cf6f1188-production"
+database_id = "485027fb-d3d3-43e0-94c1-6e73bfffb170"

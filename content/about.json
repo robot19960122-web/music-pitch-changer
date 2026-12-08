@@ -1,0 +1,37 @@
+{
+  "title": "About Music Pitch Changer: How It Works",
+  "description": "See how a backing track is transposed and who runs the site.",
+  "h1": "How It Works",
+  "heroText": "Music Pitch Changer is for singers who have a backing track and want to find a better key before rehearsal.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How a track is transposed",
+      "body": "Your browser reads the MP3 or PCM WAV, shifts its notes without speeding up or slowing down the beat, and saves a separate recording. If your browser can't read the file, try another supported recording in the [pitch changer](/)."
+    },
+    {
+      "id": "scope",
+      "title": "One recording, one shift",
+      "body": "The tool works on the mix you bring. It doesn't separate the singer from the band or edit individual notes."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs the site",
+      "body": "Music Pitch Changer is an independent site run by its owner. Use the [contact form](/contact/) for questions, or read the [privacy policy](/privacy/) to see what the site receives."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How It Works",
+    "author": {
+      "@type": "Organization",
+      "name": "Music Pitch Changer"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Music Pitch Changer"
+    }
+  }
+}

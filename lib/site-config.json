@@ -1,0 +1,944 @@
+{
+  "title": "Music Pitch Changer – Change Pitch, Keep Tempo",
+  "description": "Change the pitch of a recording without changing its tempo. Compare at the same playback position and download the full WAV.",
+  "brandName": "Music Pitch Changer",
+  "domain": "music-pitch-changer.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Music Pitch Changer – Change Key, Keep Tempo",
+      "description": "Use Music Pitch Changer to transpose a backing track for free, hear the difference in the same phrase, and take the full recording to rehearsal.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Pitch Changer",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9f807b535ca4c292fbf972768ad9eeae1ad66f45103b3aab72b73904e653a8e4",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:e7bf5d65bbe90005a49861ae7a784143946d224597c64ee09dc5e8c4a86ba0a4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Music Pitch Changer: How It Works",
+      "description": "See how a backing track is transposed and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "How It Works",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3c0cdd7290559d9275f2d5357da671c8a76c4e3657baabb82d47ee8bd63eef17",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ce949efa4cf9aee9750d3924c926e1ba6e73cd0b353e88cc420bedff10ce2f1a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy | Music Pitch Changer",
+      "description": "What stays on your device and what the site receives when you visit or use a paid plan.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "149502745be2aa3e3e9c5ad9ba47a63a6e93d97c2eeab4b3e2c17c77c4fa344e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:16552f6eeed698fa725ccae9f508811e7f0753259ee619fddde530ac452acbb1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing | Music Pitch Changer",
+      "description": "Compare free single-track exports with Batch subscriptions for preparing rehearsal tracks together.",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "56be6a804e16522363c43251565d28270f0e4b4d743d4e32301922879f0fed2c",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:d3f53c1b4368e9be31c7b051fef8a0530d88cc70469264304ff92d4f145c715e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/checkout/",
+      "contentKey": "checkout",
+      "title": "Checkout | Music Pitch Changer",
+      "description": "Review your Batch subscription before paying through hosted checkout.",
+      "index": false,
+      "canonical": "/checkout/",
+      "navLabel": "Checkout",
+      "role": "feature",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/checkout/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "094f108a4658a8d3a0e8b9b1b78236e74f781bcd1f3aa8e64eb432c3006cdaa1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b68b16ef9cc0e96b960fa91fb9d97aafb9bb15dbf49d1c4ce47b172d93e17716",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms | Music Pitch Changer",
+      "description": "Terms for using your recordings, signing up for Batch and managing payments.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "10ecf92ba50daf7a628b66958fc497d7d7f68a3acc7b8f230d6debc33555bed0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:931c8b40d906d4af9e6f27365cb0651b01421eb01b41c73dec34b2279bfc4c24",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact | Music Pitch Changer",
+      "description": "Send a message about a pitch shift, a Batch payment or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f0c5811bd99ec75508747fc0975371db713f7a12c7f59d4e95b7a0456c631365",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f0a833d5c5a5c34f885902295e50d3af2dfa500761f151bd290ba4ec9f56c27f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Pitch Changer",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f9aac6",
+    "surface": "#ffffff",
+    "text": "#301523",
+    "accent": "#911242",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "[data-state^='result'] .waves animation:reveal 180ms ease-ou"
+    ],
+    "typeScale": 1.33,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1152,
+    "colors": {
+      "background": "#f9aac6",
+      "surface": "#ffffff",
+      "text": "#301523",
+      "accent": "#911242",
+      "secondary": "#f7e8ee",
+      "gradient": {
+        "angle": 180,
+        "from": "#ed98b6",
+        "to": "#da7c9e"
+      },
+      "font": "'DM Sans', sans-serif",
+      "headingFont": "'DM Sans', sans-serif"
+    },
+    "variantDefaults": {
+      "tool": "One shared phrase ruler; adjust pitch without moving the lis"
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1,
+        "section": 1.2
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The chorus in your range",
+      "lede": "Find a key you can sing in without changing the tempo of your backing track."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "同句对照尺",
+                  "capability": "transpose"
+                },
+                {
+                  "type": "tool",
+                  "variant": "折叠的多曲模式，共用设置",
+                  "capability": "set-export"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "choose-semitones"
+        },
+        {
+          "type": "media",
+          "source": "compare-at-original-speed"
+        },
+        {
+          "type": "steps",
+          "source": "formats-and-export"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "back-to-tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "同句对照尺",
+                "capability": "transpose"
+              },
+              {
+                "type": "tool",
+                "variant": "共用曲目工作区，折叠批量",
+                "capability": "set-export"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "choose-semitones"
+          },
+          {
+            "type": "media",
+            "source": "compare-at-original-speed"
+          },
+          {
+            "type": "steps",
+            "source": "formats-and-export"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "back-to-tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "payment"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "statusStrip",
+            "source": "access"
+          },
+          {
+            "type": "actions",
+            "source": "help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/checkout/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "statusStrip",
+            "source": "review"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "prose",
+            "source": "access"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "files"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "prose",
+            "source": "account-data"
+          },
+          {
+            "type": "actions",
+            "source": "requests-for-data"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "recordings"
+          },
+          {
+            "type": "prose",
+            "source": "renewal"
+          },
+          {
+            "type": "actions",
+            "source": "refunds"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实留言表单与发送状态"
+          },
+          {
+            "type": "steps",
+            "source": "what-to-send"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "transpose",
+      "title": "Transpose a track",
+      "jtbd": "Transpose an imported MP3 or PCM WAV by a selected number of semitones, compare the original and shifted audio at the same playback position, and export the full shifted recording as a WAV at its original tempo.",
+      "inputs": [
+        {
+          "id": "track",
+          "kind": "file",
+          "label": "Choose audio file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "Complete 3–5 minute rehearsal MP3 or PCM WAV, often a 4–10 MB MP3."
+          }
+        },
+        {
+          "id": "shift",
+          "kind": "number",
+          "label": "Semitones",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Download shifted WAV",
+        "description": "Complete original-tempo PCM WAV, with shared audition position and duration."
+      },
+      "acceptance": [
+        {
+          "id": "same-phrase",
+          "given": {
+            "shift": "-3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:04"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "select",
+              "target": "[data-take]",
+              "value": "shifted"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "download",
+              "target": "Download shifted WAV",
+              "minBytes": 10000,
+              "type": "wav",
+              "minSeconds": 3.95
+            }
+          ],
+          "files": {
+            "track": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Audio and names remain in the tab."
+    },
+    {
+      "id": "set-export",
+      "title": "Prepare a rehearsal set",
+      "jtbd": "Apply the same selected integer semitone shift at original tempo to up to five imported MP3 or PCM WAV tracks and, after server authorization, download a local ZIP of the complete WAVs that processed successfully.",
+      "inputs": [
+        {
+          "id": "tracks",
+          "kind": "file",
+          "label": "Choose tracks",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "song",
+            "profile": "Two to five complete 3–5 minute rehearsal songs, stereo MP3 or PCM WAV."
+          }
+        },
+        {
+          "id": "shift",
+          "kind": "number",
+          "label": "Semitones",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Authorize and download ZIP",
+        "description": "Delivery count and local ZIP of complete successfully shifted WAVs."
+      },
+      "acceptance": [
+        {
+          "id": "authorized-pair",
+          "given": {
+            "shift": "2"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2 WAVs"
+            }
+          ],
+          "actions": [
+            {
+              "do": "download",
+              "target": "Authorize and download ZIP",
+              "minBytes": 10000,
+              "type": "zip"
+            }
+          ],
+          "files": {
+            "tracks": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only batch id and count are authorized by server. Successful test requires server-issued active trial session."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Transpose an imported MP3 or PCM WAV by a selected number of semitones, compare the original and shifted audio at the same playback position, and export the full shifted recording as a WAV at its original tempo.",
+      "Apply the same selected integer semitone shift at original tempo to up to five imported MP3 or PCM WAV tracks and, after server authorization, download a local ZIP of the complete WAVs that processed successfully."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "d8fff67ff20aa8ffeac89ee6f86526fda8c6f941e0b2b9c37443529a6807e99c",
+  "assetPlan": [
+    {
+      "path": "/images/rehearse.png",
+      "subject": "Singer rehearsing into a microphone",
+      "purpose": "",
+      "alt": "Singer at a rehearsal microphone",
+      "source": "https://images.pexels.com/photos/5650688/pexels-photo-5650688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/young-woman-singing-in-microphone-with-band-5650688/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide shallow crop beneath the completed work surface; never behind controls."
+    },
+    {
+      "path": "/images/keys.png",
+      "subject": "Fingers on neighboring piano keys",
+      "purpose": "",
+      "alt": "A hand on piano keys",
+      "source": "https://images.pexels.com/photos/40412154/pexels-photo-40412154.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-hand-playing-piano-keys-in-black-and-white-40412154/",
+      "license": "pexels-license",
+      "attribution": "Ralf Ruppert via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "choose-semitones",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Crop closely along the keybed beside the explanation."
+    },
+    {
+      "path": "/images/listen.png",
+      "subject": "Musician listening with headphones",
+      "purpose": "",
+      "alt": "Musician listening on headphones",
+      "source": "https://images.pexels.com/photos/5650531/pexels-photo-5650531.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-headphones-hanging-on-a-metal-wall-5650531/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "compare-at-original-speed",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Tight ear-level crop away from the transport itself."
+    },
+    {
+      "path": "/images/set.png",
+      "subject": "Band rehearsing together",
+      "purpose": "",
+      "alt": "Musicians rehearsing together",
+      "source": "https://images.pexels.com/photos/8041221/pexels-photo-8041221.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-band-rehearsing-inside-a-dark-room-8041221/",
+      "license": "pexels-license",
+      "attribution": "ANTONI SHKRABA production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "formats-and-export",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide ensemble frame, natural light, no overlay."
+    },
+    {
+      "path": "/images/entities/tracks-per-job.svg",
+      "subject": "Tracks per job",
+      "purpose": "",
+      "alt": "Tracks per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tracks-per-job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-tracks-per-month.svg",
+      "subject": "Batch tracks per month",
+      "purpose": "",
+      "alt": "Batch tracks per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch-tracks-per-month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-download.svg",
+      "subject": "Batch download",
+      "purpose": "",
+      "alt": "Batch download",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch-download",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#F9AAC6;--surface:#FFFFFF;--text:#301523;--accent:#911242;--secondary:#F7E8EE;--edge:min(1152px,calc(100% - 40px));--section:64px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:18px/1.55 'DM Sans',sans-serif}.container{width:var(--edge);margin-inline:auto}h1,h2,h3,.lead{text-wrap:balance}h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.055em;line-height:.98}h2{font-size:36px}p,li,figcaption{text-wrap:pretty}p{max-width:72ch}button,input,select{font:inherit}button{min-height:48px;border-radius:8px;padding:8px 20px}button.primary{background:var(--accent);color:white;border:0}button.primary:hover{background:#751033}button.primary:active{background:#561029}button[aria-disabled=true],button:disabled{background:#DDB1C2;color:#502C3A}:focus-visible{outline:3px solid #301523;outline-offset:3px}a{color:inherit}.workbench{background:white;border-radius:20px;padding:32px}.reading{background:white;padding-block:var(--section)}output{font-variant-numeric:tabular-nums}@media(max-width:680px){:root{--edge:calc(100% - 32px);--section:40px}.workbench{padding:16px}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "transpose",
+      "set-export"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/rehearse.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Practice",
+      "links": [
+        {
+          "label": "Pitch Changer",
+          "href": "/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/about/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Subscriptions",
+      "links": [
+        {
+          "label": "Checkout",
+          "href": "/checkout/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner."
+}

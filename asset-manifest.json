@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/keys.png",
+    "/images/listen.png",
+    "/images/rehearse.png",
+    "/images/set.png",
+    "/images/vision-manifest.json",
+    "/images/entities/tracks-per-job.svg",
+    "/images/entities/batch-tracks-per-month.svg",
+    "/images/entities/batch-download.svg"
+  ],
+  "missing": []
+}

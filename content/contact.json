@@ -1,0 +1,33 @@
+{
+  "title": "Contact | Music Pitch Changer",
+  "description": "Send a message about a pitch shift, a Batch payment or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use the form to send a message to the owner of Music Pitch Changer.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-send",
+      "title": "What to include",
+      "body": "",
+      "items": [
+        {
+          "title": "Audio problems",
+          "body": "Tell us the format, browser, semitone shift and what you expected to hear or download. Describe the issue without sending the recording."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Tell us what you were trying to do and where your rehearsal workflow got stuck."
+        },
+        {
+          "title": "Billing or privacy",
+          "body": "For billing, include a receipt reference, not card details. For privacy or deletion requests, identify the account and what you'd like us to address."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we can't do",
+      "body": "We can't recover a recording you deleted from your device or grant permission to use someone else's music."
+    }
+  ]
+}

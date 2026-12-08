@@ -1,0 +1,15 @@
+{
+  "title": "Privacy Policy — Music Pitch Changer",
+  "description": "Privacy Policy for Music Pitch Changer: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Music Pitch Changer. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {"id":"data-categories","title":"Data Categories","body":"Browsing and processing a single recording require no account or identifying information. If you send a support message, the site receives your message and reply email. If you sign in or purchase a plan, the site receives the information needed to identify your account and manage your subscription."},
+    {"id":"rights-contact","title":"Rights and contact","body":"You may ask what data relates to you, request corrections, or request deletion through the contact form."},
+    {"id":"cookies","title":"Cookies and site statistics","body":"Account sessions use a cookie to keep you signed in. The live site counts page views and clicks in aggregate without analytics cookies or visitor identifiers. Browsers that send Do Not Track or Global Privacy Control are not counted by these aggregate statistics."},
+    {"id":"non-affiliation","title":"Non-affiliation","body":"Music Pitch Changer is independent. Third-party trademarks belong to their respective owners."},
+    {"id":"your-files","title":"Your recordings","body":"Audio and filenames stay in your browser during decoding, pitch shifting and WAV export. The site does not receive the contents or name of your recording."}
+  ],
+  "schema": {"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy","dateModified":"2026-12-06"}
+}

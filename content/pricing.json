@@ -1,0 +1,125 @@
+{
+  "title": "Pricing | Music Pitch Changer",
+  "description": "Compare free single-track exports with Batch subscriptions for preparing rehearsal tracks together.",
+  "h1": "Pricing",
+  "heroText": "Transpose a backing track for free. Batch is coming soon.",
+  "ctas": [
+    {
+      "label": "Transpose a track",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Compare takes at the same playback position and export a complete WAV without an account."
+        },
+        {
+          "title": "Batch — Coming soon",
+          "body": "$0 to try, then $2.99 a month if you subscribe. Recommended. 7-day trial for new customers. No card or automatic charge. Process up to five imported tracks per batch."
+        },
+        {
+          "title": "Batch — Coming soon",
+          "body": "$2.50 a month equivalent, billed $29.99 yearly. Save 16% compared with monthly billing. For singers who prepare sets throughout the year."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare plans",
+      "body": "",
+      "table": {
+        "columns": [
+          "Feature",
+          "Free",
+          "Batch (monthly or yearly)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Tracks per job",
+              "1",
+              "Up to 5"
+            ],
+            "recordKey": "tracks-per-job",
+            "observedAt": "2026-12-05T11:16:56.796Z"
+          },
+          {
+            "cells": [
+              "Batch tracks per month",
+              "Not included",
+              "60"
+            ],
+            "recordKey": "batch-tracks-per-month",
+            "observedAt": "2026-12-05T11:16:56.796Z"
+          },
+          {
+            "cells": [
+              "Batch download",
+              "Not included",
+              "One ZIP of the WAVs that processed successfully"
+            ],
+            "recordKey": "batch-download",
+            "observedAt": "2026-12-05T11:16:56.796Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05T11:16:56.796Z"
+      }
+    },
+    {
+      "id": "payment",
+      "title": "Payment",
+      "body": "Batch subscriptions are not available at launch. Free exports need no account or payment."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a subscription renew?",
+      "answer": "Yes. It renews on the billing schedule you select unless you cancel. Checkout shows any applicable tax."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Batch subscriptions are not available at launch. If you need help with billing, use the [contact form](/contact/)."
+    },
+    {
+      "question": "How do I request a refund?",
+      "answer": "Use the [contact form](/contact/) and include your receipt reference. Review the refund terms shown before payment; applicable legal rights still apply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does a subscription renew?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It renews on the billing schedule you select unless you cancel. Checkout shows any applicable tax."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I cancel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Batch subscriptions are not available at launch. If you need help with billing, use the contact form."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I request a refund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the contact form and include your receipt reference. Review the refund terms shown before payment; applicable legal rights still apply."
+        }
+      }
+    ]
+  }
+}

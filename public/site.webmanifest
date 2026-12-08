@@ -1,0 +1,16 @@
+{
+  "name": "Music Pitch Changer",
+  "short_name": "Music Pitch Changer",
+  "description": "Change the pitch of a recording without changing its tempo. Compare at the same playback position and download the full WAV.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f9aac6",
+  "theme_color": "#f9aac6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

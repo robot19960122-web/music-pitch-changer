@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T02:50:40.308Z",
+  "assets": {
+    "/images/keys.png": {
+      "path": "/images/keys.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#676767",
+        "#272727",
+        "#080808",
+        "#878787",
+        "#484848"
+      ],
+      "contentDescription": "A close-up of a hand pressing piano keys in a black-and-white photograph.",
+      "subjectTags": [
+        "hand",
+        "piano",
+        "keyboard",
+        "keys",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 91,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T02:50:40.308Z",
+      "sourceEtag": "36d258c27650899029fc91dc7dcd420e"
+    },
+    "/images/listen.png": {
+      "path": "/images/listen.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#080807",
+        "#171717",
+        "#060d14",
+        "#081119",
+        "#262629"
+      ],
+      "contentDescription": "A pair of black over-ear headphones hangs from a perforated music stand.",
+      "subjectTags": [
+        "headphones",
+        "music",
+        "audio",
+        "music-stand",
+        "equipment"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T02:50:40.308Z",
+      "sourceEtag": "1028cacbf461676d79fe7cc4976bc8cb"
+    },
+    "/images/rehearse.png": {
+      "path": "/images/rehearse.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#17171a",
+        "#2a2626",
+        "#050506",
+        "#493c3c",
+        "#171b22"
+      ],
+      "contentDescription": "A woman sings into a handheld microphone in a rehearsal room, with a saxophone player and drum kit visible behind her.",
+      "subjectTags": [
+        "singer",
+        "microphone",
+        "rehearsal",
+        "band",
+        "saxophone"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T02:50:40.308Z",
+      "sourceEtag": "ce443be1e629649b75a072c3d3fc424e"
+    },
+    "/images/set.png": {
+      "path": "/images/set.png",
+      "width": 1880,
+      "height": 1242,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#031547",
+        "#011c56",
+        "#040c39",
+        "#022669",
+        "#01113d"
+      ],
+      "contentDescription": "A drummer and guitarist perform together on a stage lit in blue and red.",
+      "subjectTags": [
+        "band",
+        "drummer",
+        "guitarist",
+        "drums",
+        "stage",
+        "lights"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T02:50:40.308Z",
+      "sourceEtag": "7987df685a7498c08a01ee57e9e1a93d"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T02:50:40.308Z"
+  }
+}

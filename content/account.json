@@ -1,0 +1,19 @@
+{
+  "title": "Account | Music Pitch Changer",
+  "description": "Check access to Batch and find help with your subscription.",
+  "h1": "Account",
+  "heroText": "Use your account to manage your Batch subscription.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "access",
+      "title": "Batch access",
+      "body": "Use the account associated with your subscription when preparing a set. The [single-track tool](/) does not require an account."
+    },
+    {
+      "id": "help",
+      "title": "Account help",
+      "body": "If you paid but can't access Batch, use the [contact form](/contact/) with your receipt reference. Do not send payment card details."
+    }
+  ]
+}

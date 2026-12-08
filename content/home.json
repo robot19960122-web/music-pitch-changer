@@ -1,0 +1,131 @@
+{
+  "title": "Free Music Pitch Changer – Change Key, Keep Tempo",
+  "description": "Use Music Pitch Changer to transpose a backing track for free, hear the difference in the same phrase, and take the full recording to rehearsal.",
+  "h1": "Music Pitch Changer",
+  "heroText": "Use Music Pitch Changer to find a key you can sing in. Change the pitch without changing the tempo, free for one track at a time. No account needed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "choose-semitones",
+      "title": "Find a singable key",
+      "body": "A semitone is a half step, like the distance between two neighboring piano keys, counting both black and white keys. A negative number lowers every note; a positive number raises it.",
+      "steps": [
+        {
+          "title": "Start with the hardest line",
+          "body": "If the chorus peaks just above your comfortable range, try −1 or −2 semitones first. A shift of −2 takes a backing track in G down to F."
+        },
+        {
+          "title": "Check the low end",
+          "body": "Sing the lowest line in the verse before settling on the new key. A change that makes the chorus easier can put the verse below your comfortable range."
+        }
+      ]
+    },
+    {
+      "id": "compare-at-original-speed",
+      "title": "Hear the same phrase",
+      "body": "The preview compares the original audio and shifted version at the same playback position. That lets you hear the difference on a sustained note without finding the phrase again.",
+      "steps": [
+        {
+          "title": "Keep your usual phrasing",
+          "body": "Sing through the line where you normally run short of breath. You can judge the new notes against the same gap between phrases, rather than accidentally giving yourself more time to breathe."
+        },
+        {
+          "title": "Listen beyond the melody",
+          "body": "Check the sound of held vocals and sharp drum hits, especially after a large shift. If you hear a wobble or a softened attack, try the smallest change that puts the line within reach."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-export",
+      "title": "Take it to rehearsal",
+      "body": "Import an MP3 or PCM WAV and download the complete shifted recording as a WAV. A WAV extension alone does not tell you how the audio is encoded; see the [Library of Congress guide to the WAV format](https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml).",
+      "steps": [
+        {
+          "title": "Recover from a file error",
+          "body": "If a WAV won't open, check that your source editor saved it as PCM. Renaming a file extension doesn't change the encoding. If you suspect the file is damaged, try a fresh copy."
+        },
+        {
+          "title": "Check the file you will use",
+          "body": "Open the download in the player you'll use at rehearsal and listen to the intro and ending. Keep your source file separately and name the new copy with the shift so you don't mix them up."
+        }
+      ]
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Ready to try a new key?",
+      "body": "Start with the song you're rehearsing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my recording get uploaded?",
+      "answer": "No. Local processing keeps the recording in your browser. See [what the site receives](/privacy/)."
+    },
+    {
+      "question": "Does this identify my song's key?",
+      "answer": "No. You choose how far to move the notes; you don't have to know the starting key. Read [how it works](/about/)."
+    },
+    {
+      "question": "Can I prepare several tracks with the same shift?",
+      "answer": "Batch applies one shift to a group of tracks. See [Batch pricing](/pricing/)."
+    },
+    {
+      "question": "Can I fix one out-of-tune note?",
+      "answer": "No. The shift moves the whole recording together, so a note that's flat against the accompaniment stays flat relative to it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Music Pitch Changer",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my recording get uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Local processing keeps the recording in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this identify my song's key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You choose how far to move the notes; you don't have to know the starting key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I prepare several tracks with the same shift?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Batch applies one shift to a group of tracks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I fix one out-of-tune note?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The shift moves the whole recording together, so a note that's flat against the accompaniment stays flat relative to it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

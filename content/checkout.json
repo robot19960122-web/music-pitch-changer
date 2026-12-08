@@ -1,0 +1,19 @@
+{
+  "title": "Checkout | Music Pitch Changer",
+  "description": "Batch checkout is not available at launch.",
+  "h1": "Checkout",
+  "heroText": "Batch is coming soon. Single-track pitch changes and WAV exports are free.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "review",
+      "title": "Checkout unavailable",
+      "body": "There is nothing to buy today. See [pricing](/pricing/) for planned Batch features."
+    },
+    {
+      "id": "access",
+      "title": "Use the free tool",
+      "body": "[Transpose a track](/) without an account. Your recording stays on your device."
+    }
+  ]
+}
