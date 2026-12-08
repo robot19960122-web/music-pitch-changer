@@ -47,3 +47,16 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Native upload and settings controls stay inside the home workbenches. */
+.workbench .track-picker { display: grid; max-width: 100%; min-width: 0; gap: .25rem; }
+.workbench .track-picker input { width: 100%; min-width: 0; max-width: 100%; }
+.workbench .pitch-settings, .workbench .audition { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.workbench input[type="number"], .workbench select { border: 1px solid #806274; border-radius: .25rem; padding: .2rem .4rem; }
+.workbench input[type="number"] { width: 5rem; }
+.workbench button.primary { background: #911242; color: #fff; border-color: #911242; }
+.workbench button.primary:disabled { opacity: .65; }
+.workbench .audition label { max-width: 100%; }
+.workbench .audition input[type="range"] { max-width: 100%; vertical-align: middle; }
+.batch-workbench { margin-top: .75rem; }
+.batch-workbench summary { cursor: pointer; }

@@ -4,6 +4,7 @@ import type { CapabilityResult } from '../../lib/capability-runtime';
 import { capabilityRunners, transposeContract } from '../../lib/capabilities';
 import type { NativeRouteProps } from './registry';
 import { Shell, Section, FAQ } from './Shell';
+import BatchExport from './BatchExport';
 
 const stamp = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 type Take = 'original' | 'shifted';
@@ -85,15 +86,15 @@ export default function Home({ content }: NativeRouteProps) {
     <div className="container workbench" id="tool" data-tool={transposeContract.id} data-capability={transposeContract.id} data-operation={transposeContract.operation}>
       <div onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); choose(event.dataTransfer.files[0]); }}>
         <label className="track-picker">{trackInput.label}{' '}
-          <input name={trackInput.id} data-input={trackInput.id} type="file" accept={trackInput.accept?.join(',')} disabled={progress !== null} onChange={event => choose(event.target.files?.[0])} />
+          <input name={trackInput.id} data-input={trackInput.id} data-tool-input={trackInput.id} type="file" accept={trackInput.accept?.join(',')} disabled={progress !== null} onChange={event => choose(event.target.files?.[0])} />
         </label>
         <p>Drop an MP3 or PCM WAV here. Audio stays on this device.</p>
       </div>
-      <form onSubmit={event => { event.preventDefault(); void start(); }}>
+      <form className="pitch-settings" onSubmit={event => { event.preventDefault(); void start(); }}>
         <label>{shiftInput.label}{' '}
           <input name={shiftInput.id} data-input={shiftInput.id} data-tool-input={shiftInput.id} type="number" min={shiftInput.min} max={shiftInput.max} step={shiftInput.step} required disabled={progress !== null} value={shift} onChange={event => setShift(event.target.value)} />
         </label>{' '}
-        <button className="primary" type="submit" disabled={!file || progress !== null}>Change pitch</button>
+        <button className="primary" type="submit" data-tool-submit disabled={!file || progress !== null}>Change pitch</button>
       </form>
       <p role="status" data-result data-tool-output data-state={state}>{status || transposeContract.states.idle}{duration > 0 && ` · ${stamp(duration)}`}</p>
       {progress !== null && <progress aria-label="Pitch change progress" max={100} value={progress} />}
@@ -136,6 +137,7 @@ export default function Home({ content }: NativeRouteProps) {
           }
         }} />
     </div>
+    <BatchExport />
     <div className="reading"><div className="container">{content.sections.map(section => <Section key={section.id} section={section} />)}<FAQ content={content} /></div></div>
   </Shell>;
 }
